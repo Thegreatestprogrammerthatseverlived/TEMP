@@ -1,0 +1,16 @@
+export fn affine(a:span,b:u64):u64 { let s=0; for i in 0..b { s=s+(i*7+3); } return s; }
+export fn quadratic(a:span,b:u64):u64 { let s=0; for i in 0..b { s=s+(i*i+3*i+7); } return s; }
+export fn xor_range(a:span,b:u64):u64 { let s=0; for i in 0..b { s=s^i; } return s; }
+export fn sum(a:span,b:u64):u64 { let s=b; for i in 0..len(a) { s=s+a[i]; } return s; }
+export fn dot_self(a:span,b:u64):u64 { let s=b; for i in 0..len(a) { s=s+a[i]*a[i]; } return s; }
+export fn count(a:span,b:u64):u64 { let s=0; for i in 0..len(a) { s=s+(a[i]<b); } return s; }
+export fn bits(a:span,b:u64):u64 { let s=b; for i in 0..len(a) { s=s+popcount(a[i]); } return s; }
+export fn hash(a:span,b:u64):u64 { let s=b; for i in 0..len(a) { s=rotl(s^a[i],13)*0x9e3779b97f4a7c15; } return s; }
+export fn search(a:span,b:u64):u64 { let lo=0; let hi=len(a); while lo<hi { let mid=lo+((hi-lo)>>1); if a[mid]<b { lo=mid+1; } else { hi=mid; } } return lo; }
+export fn gcd(a:span,b:u64):u64 { let s=0; for i in 0..len(a) { let x=a[i]; let y=b; while y!=0 { let r=x%y; x=y; y=r; } s=s+x; } return s; }
+export fn mix(a:span,b:u64):u64 { let s=b; for i in 0..len(a) { let x=a[i]; x=(x^(x>>30))*0xbf58476d1ce4e5b9; x=(x^(x>>27))*0x94d049bb133111eb; s=s+(x^(x>>31)); } return s; }
+export fn cubic(a:span,b:u64):u64 { let s=0; for i in 0..b { s=s+(i*i*i+3*i*i+7); } return s; }
+export fn quartic(a:span,b:u64):u64 { let s=0; for i in 0..b { s=s+i*i*i*i; } return s; }
+export fn recurrence(a:span,b:u64):u64 { let s=5; for i in 0..b { s=s*3+7; } return s; }
+export fn bitmask(a:span,b:u64):u64 { let s=0xffff; for i in 0..b { s=s&(b*17); } return s; }
+export fn clipped_sum(a:span,b:u64):u64 { let s=0; for i in 0..min(len(a),b%2048) { s=s+a[i]; } return s; }
